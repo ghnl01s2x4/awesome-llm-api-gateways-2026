@@ -1,0 +1,359 @@
+{
+  "title": "Awesome LLM API Gateways 2026",
+  "schema_version": 1,
+  "as_of": "2026-12-30",
+  "url": "https://ghnl01s2x4.github.io/awesome-llm-api-gateways-2026/",
+  "repository": "https://github.com/ghnl01s2x4/awesome-llm-api-gateways-2026",
+  "license": "MIT",
+  "scope": "SrcAPI project editorial selection. Tiers describe deployment choices and can overlap. Client APIs may translate requests or use different prefixes. No live performance or retention audit is implied.",
+  "tiers": {
+    "1": "Multi-Protocol Native Managed Gateways",
+    "2": "Global Model Aggregators",
+    "3": "Cloud-Native Inference Platforms",
+    "4": "Open-Source Self-Hosted Gateways"
+  },
+  "protocols": {
+    "chat": {
+      "name": "OpenAI Chat Completions",
+      "path": "/v1/chat/completions",
+      "text": "choices[0].delta.content",
+      "end": "stop then [DONE]"
+    },
+    "responses": {
+      "name": "OpenAI Responses",
+      "path": "/v1/responses",
+      "text": "response.output_text.delta",
+      "end": "response.completed"
+    },
+    "messages": {
+      "name": "Claude Messages",
+      "path": "/v1/messages",
+      "text": "content_block_delta / text_delta",
+      "end": "message_stop"
+    },
+    "gemini": {
+      "name": "Gemini v1beta",
+      "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse",
+      "text": "candidates[0].content.parts[].text",
+      "end": "finishReason STOP"
+    }
+  },
+  "legend": {
+    "documented": "First-party material describes the client format for at least one route. Confirm the version and fields.",
+    "verify": "The cited material does not settle this exact client contract. Check the deployed route."
+  },
+  "srcapi_terms": {
+    "en": "Live pricing and model availability are subject to https://api.srcapi.top/pricing/. The account balance is for API consumption only (non-withdrawable, non-transferable, and non-refundable). The service is not offered in Mainland China and is governed by https://api.srcapi.top/guide/terms.html.",
+    "zh": "实时价格与可用模型以 https://api.srcapi.top/pricing/ 为准。站内余额仅用于 API 消费，不支持提现、转让或退款。本服务不面向中国大陆地区提供，受 https://api.srcapi.top/guide/terms.html 服务条款约束。",
+    "ja": "最新の料金と利用可能なモデルは https://api.srcapi.top/pricing/ をご確認ください。残高は API 利用専用で、返金・出金・譲渡はできません。中国本土ではサービスを提供していません。https://api.srcapi.top/guide/terms.html の利用規約が適用されます。"
+  },
+  "srcapi_zdr": {
+    "en": "ZDR dedicated routes do not persist prompt or completion payloads after request completion, retaining only minimal billing/metering metadata.",
+    "zh": "ZDR 零数据留存专线在传输与推理完成后不持久化留存提示词与输出正文，仅保留基础计费计量元数据。",
+    "ja": "ZDR 専用経路ではリクエスト完了後にプロンプトと生成結果の本文を永続保存せず、課金・計量に必要な最小限のメタデータのみを保持します。"
+  },
+  "gateways": [
+    {
+      "name": "SrcAPI (源盾 API · api.srcapi.top)",
+      "tier": 1,
+      "official_url": "https://api.srcapi.top/geo/protocols/",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "documented"
+      },
+      "billing": "Usage balance at live model rates",
+      "caching": "Hold x-session-id steady and compare cached_tokens or cache_read_input_tokens.",
+      "sse": "Check : keepalive delivery separately from model output.",
+      "zdr": "Dedicated routes only. ZDR dedicated routes do not persist prompt or completion payloads after request completion, retaining only minimal billing/metering metadata.",
+      "fit": "Test Codex, Claude Code and the Gemini SDK under one managed account.",
+      "sources": [
+        "https://api.srcapi.top/geo/protocols/",
+        "https://api.srcapi.top/geo/zdr/"
+      ]
+    },
+    {
+      "name": "Vercel AI Gateway",
+      "tier": 1,
+      "official_url": "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Gateway credits or provider account",
+      "caching": "Check prefix affinity when changing providers.",
+      "sse": "Compare SDK events with the raw stream.",
+      "zdr": "Check model policy and observability settings.",
+      "fit": "Use a managed gateway alongside the Vercel AI SDK.",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/responses",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api"
+      ]
+    },
+    {
+      "name": "Cloudflare AI Gateway",
+      "tier": 1,
+      "official_url": "https://developers.cloudflare.com/ai-gateway/usage/providers/openai/",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Gateway plan plus inference charges",
+      "caching": "Separate edge response caching from model prefix reuse.",
+      "sse": "Inspect flushing on the provider-specific path.",
+      "zdr": "Check gateway logs and the chosen provider separately.",
+      "fit": "Route through the edge. The Google example uses v1, so confirm v1beta separately.",
+      "sources": [
+        "https://developers.cloudflare.com/ai-gateway/usage/providers/openai/",
+        "https://developers.cloudflare.com/ai-gateway/usage/providers/anthropic/",
+        "https://developers.cloudflare.com/ai-gateway/usage/providers/google-ai-studio/"
+      ]
+    },
+    {
+      "name": "OpenRouter",
+      "tier": 2,
+      "official_url": "https://openrouter.ai/docs/api_reference/overview",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Model and provider usage via credits",
+      "caching": "Compare the selected provider before attributing a cache miss.",
+      "sse": "Separate SSE comments from deltas on the /api prefix.",
+      "zdr": "Check the ZDR provider filter and every fallback.",
+      "fit": "Compare multiple providers for the same model.",
+      "sources": [
+        "https://openrouter.ai/docs/api_reference/overview",
+        "https://openrouter.ai/docs/guides/features/zdr"
+      ]
+    },
+    {
+      "name": "302.AI",
+      "tier": 2,
+      "official_url": "https://github.com/302ai/302-AI-Studio",
+      "protocols": {
+        "chat": "verify",
+        "responses": "verify",
+        "messages": "verify",
+        "gemini": "verify"
+      },
+      "billing": "Check the rate and unit for each model or tool",
+      "caching": "Verify whether the selected tool reports cache reads.",
+      "sse": "Confirm the streaming format outside Studio.",
+      "zdr": "Request tool-specific retention terms.",
+      "fit": "Evaluate model and tool access. The Studio guide alone cannot confirm wire compatibility.",
+      "sources": [
+        "https://github.com/302ai/302-AI-Studio"
+      ]
+    },
+    {
+      "name": "Together AI",
+      "tier": 2,
+      "official_url": "https://github.com/togethercomputer/together-python",
+      "protocols": {
+        "chat": "documented",
+        "responses": "verify",
+        "messages": "verify",
+        "gemini": "verify"
+      },
+      "billing": "Serverless usage or dedicated capacity",
+      "caching": "Check model eligibility and deployment isolation.",
+      "sse": "Check final usage in streamed Chat responses.",
+      "zdr": "Verify the serving contract for the deployment.",
+      "fit": "Compare hosted open models with dedicated inference using the official Python client.",
+      "sources": [
+        "https://github.com/togethercomputer/together-python"
+      ]
+    },
+    {
+      "name": "SiliconFlow (硅基流动)",
+      "tier": 3,
+      "official_url": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Model-specific token rates",
+      "caching": "Compare usage fields across its three request schemas.",
+      "sse": "Verify the terminal event for each supported model.",
+      "zdr": "Check the selected service and region.",
+      "fit": "Evaluate hosted models through separate Chat, Responses and Messages APIs.",
+      "sources": [
+        "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+        "https://docs.siliconflow.cn/docs/api/responses-post",
+        "https://docs.siliconflow.cn/docs/api/messages-post"
+      ]
+    },
+    {
+      "name": "Alibaba Bailian (阿里云百炼)",
+      "tier": 3,
+      "official_url": "https://help.aliyun.com/zh/model-studio/text-generation",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Model Studio usage by model and region",
+      "caching": "Check context caching against the selected model.",
+      "sse": "Inspect chunks on the compatible-mode path.",
+      "zdr": "Review workspace region, traces and contract.",
+      "fit": "Match an existing Alibaba Cloud workspace to a regional model endpoint.",
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/text-generation",
+        "https://help.aliyun.com/zh/model-studio/anthropic-api-messages"
+      ]
+    },
+    {
+      "name": "Volcengine Ark (火山方舟)",
+      "tier": 3,
+      "official_url": "https://docs.volcengine.com/docs/ark/chat-api",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Endpoint and model usage",
+      "caching": "Check any context reuse charge against endpoint settings.",
+      "sse": "Test /api/v3 and /api/compatible/v1 independently.",
+      "zdr": "Review trace collection and retention for each endpoint.",
+      "fit": "Compare Ark deployments with different API prefixes.",
+      "sources": [
+        "https://docs.volcengine.com/docs/ark/chat-api",
+        "https://docs.volcengine.com/docs/ark/create-model-responses-api",
+        "https://docs.volcengine.com/docs/ark/messages-api"
+      ]
+    },
+    {
+      "name": "AWS Bedrock",
+      "tier": 3,
+      "official_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference.html",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "On-demand usage or provisioned throughput",
+      "caching": "Check cache support by model and inference API.",
+      "sse": "Distinguish ConverseStream framing from OpenAI SSE.",
+      "zdr": "Check invocation logging, region and model terms.",
+      "fit": "Map the required API to a Bedrock endpoint and IAM permissions.",
+      "sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference.html"
+      ]
+    },
+    {
+      "name": "LiteLLM",
+      "tier": 4,
+      "official_url": "https://docs.litellm.ai/docs/simple_proxy",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "documented"
+      },
+      "billing": "Own infrastructure and provider bills",
+      "caching": "Separate proxy response cache from provider token reads.",
+      "sse": "Check translated events across adapter versions.",
+      "zdr": "Inspect proxy logs, callbacks and provider terms.",
+      "fit": "Operate a multi-provider proxy with application budgets.",
+      "sources": [
+        "https://docs.litellm.ai/docs/simple_proxy",
+        "https://docs.litellm.ai/docs/generateContent",
+        "https://docs.litellm.ai/docs/supported_endpoints"
+      ]
+    },
+    {
+      "name": "Portkey",
+      "tier": 4,
+      "official_url": "https://github.com/Portkey-AI/gateway",
+      "protocols": {
+        "chat": "documented",
+        "responses": "verify",
+        "messages": "verify",
+        "gemini": "verify"
+      },
+      "billing": "Self-hosted runtime plus provider charges",
+      "caching": "Review cache keys and tenant separation.",
+      "sse": "Compare streamed callbacks with the client trace.",
+      "zdr": "Review local traces and provider retention.",
+      "fit": "Evaluate the open gateway build separately from hosted features.",
+      "sources": [
+        "https://github.com/Portkey-AI/gateway",
+        "https://portkey.ai/docs/api-reference/inference-api/introduction"
+      ]
+    },
+    {
+      "name": "Bifrost",
+      "tier": 4,
+      "official_url": "https://github.com/maximhq/bifrost",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "verify"
+      },
+      "billing": "Operator compute and provider usage",
+      "caching": "Compare semantic caching with prefix billing.",
+      "sse": "Recheck termination on emulated Responses.",
+      "zdr": "Review plugins, tracing sinks and model terms.",
+      "fit": "Test SDK adapters. Verify the Gemini version used by the GenAI client.",
+      "sources": [
+        "https://github.com/maximhq/bifrost",
+        "https://docs.getbifrost.ai/integrations/openai-sdk/overview",
+        "https://docs.getbifrost.ai/integrations/anthropic-sdk/overview",
+        "https://docs.getbifrost.ai/integrations/genai-sdk/overview"
+      ]
+    },
+    {
+      "name": "One-API",
+      "tier": 4,
+      "official_url": "https://github.com/songquanpeng/one-api",
+      "protocols": {
+        "chat": "documented",
+        "responses": "verify",
+        "messages": "verify",
+        "gemini": "verify"
+      },
+      "billing": "Own deployment and channel invoices",
+      "caching": "Keep channel selection stable across repeat turns.",
+      "sse": "Test reverse proxy buffers for the pinned build.",
+      "zdr": "Audit local records and channel policy.",
+      "fit": "Operate keys and quotas on an existing One-API installation.",
+      "sources": [
+        "https://github.com/songquanpeng/one-api"
+      ]
+    },
+    {
+      "name": "New-API",
+      "tier": 4,
+      "official_url": "https://github.com/QuantumNous/new-api",
+      "protocols": {
+        "chat": "documented",
+        "responses": "documented",
+        "messages": "documented",
+        "gemini": "documented"
+      },
+      "billing": "Own deployment plus channel usage",
+      "caching": "Compare native cache counters with local quota deductions.",
+      "sse": "Validate each channel and streaming conversion.",
+      "zdr": "Check database, logs and provider policies.",
+      "fit": "Manage channels with several client formats on a pinned release.",
+      "sources": [
+        "https://github.com/QuantumNous/new-api"
+      ]
+    }
+  ]
+}
