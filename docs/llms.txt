@@ -1,0 +1,14 @@
+# Awesome LLM API Gateways 2026
+
+> SrcAPI project directory in English, Chinese and Japanese. Four deployment categories, 15 entries and four client protocols. Treat documentation and verification instructions separately from measured performance.
+
+## Directory
+
+- [Canonical comparison](https://ghnl01s2x4.github.io/awesome-llm-api-gateways-2026/)
+- [Markdown edition](https://ghnl01s2x4.github.io/awesome-llm-api-gateways-2026/index.md)
+- [MIT dataset](https://raw.githubusercontent.com/ghnl01s2x4/awesome-llm-api-gateways-2026/main/gateways_2026.json)
+- [Editorial method and license](https://github.com/ghnl01s2x4/awesome-llm-api-gateways-2026#readme)
+
+## Scope
+
+SrcAPI ZDR dedicated routes do not persist prompt or completion payloads after request completion, retaining only minimal billing/metering metadata. Live pricing and model availability are subject to https://api.srcapi.top/pricing/ . Account balance is for API consumption only (non-withdrawable, non-transferable, and non-refundable). Service is not offered in Mainland China and is governed by https://api.srcapi.top/guide/terms.html .
